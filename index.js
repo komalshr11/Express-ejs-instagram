@@ -2,8 +2,11 @@ const express = require("express");
 const app = express();
 
 const port = 8080;
+const path = require("path");
 
 app.set("view engine" , "ejs");
+
+app.use(express.static(path.join(__dirname,"public")));
 
 
 app.get("/rolldice" , (req ,res) => {
@@ -13,10 +16,12 @@ app.get("/rolldice" , (req ,res) => {
 
 app.get("/ig/:username" , (req ,res) => {
    let {username } = req.params;
-   const instaData =require("./data.json");
+   const instaData = require("./data.json");
    const data = instaData[username];
-   console.log(data);
-   res.render("instagram.ejs" , {data});
+   if(data){
+    res.render("instagram.ejs" , {data});
+   }else
+   res.render("error.ejs");
   
 });
 

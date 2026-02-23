@@ -1,14 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Instagram login page</title>
-</head>
+<%- include("includes/head.ejs"); %>
 <body>
-    <h2>This instagram page belongs to @</h2>
+    <h2>This instagram page belongs to @<%= data.name %></h2>
     <button>follow</button>
     <button>Message</button>
+
+    <p>followers:<%= data.followers %> &nbsp;&nbsp;&nbsp;&nbsp; following:<%= data.following %></p>
+    
+    <hr>
+
+     <% for(post of data.posts){ %>
+        <img src="<%= post.image %>" alt="dogs images"/>
+        <p>
+            likes:<%= post.likes %> &nbsp;&nbsp;&nbsp;&nbsp; comments:<%= post.comments %>
+        </p>
+
+    <% } %>
+        
+   <script src="/js/app.js"></script>
     
 </body>
-</html>
+<%- include("includes/footer.ejs") %>
